@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mentorluk Projeleri | Prototip</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,700&family=Space+Grotesk:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <header class="hero">
+      <nav class="nav">
+        <div class="logo">Mentörlük Atlas</div>
+        <div class="nav-links">
+          <a href="#koleksiyon">Koleksiyon</a>
+          <a href="#takvim">Dönemler</a>
+          <a href="#gonder">Proje Ekle</a>
+        </div>
+        <button class="nav-button" id="openModal">Yeni Proje</button>
+      </nav>
+      <div class="hero-content">
+        <div class="hero-copy">
+          <p class="kicker">Mentörlük Programı Arşivi</p>
+          <h1>Projeler tek bir sahnede, fikirler bir adım ileride.</h1>
+          <p class="subtitle">
+            Güz 2024 ile başlayan mentörlük programındaki tüm projeleri,
+            dönem dönem tek bir hikayeye topluyoruz.
+          </p>
+          <div class="hero-actions">
+            <button class="primary" id="scrollProjects">Projeleri Gez</button>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <span class="metric" id="projectCount">0</span>
+              <span class="metric-label">Proje</span>
+            </div>
+            <div>
+              <span class="metric">6</span>
+              <span class="metric-label">Koleksiyon Kategorisi</span>
+            </div>
+            <div>
+              <span class="metric">4</span>
+              <span class="metric-label">Dönem</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="orb"></div>
+          <div class="hero-card">
+            <p class="card-tag">Haftanın Önerisi</p>
+            <h3>Mentor Sync</h3>
+            <p>Program içindeki görüşmeleri kolaylaştıran mini platform.</p>
+            <div class="card-meta">
+              <span>Güz 2024</span>
+              <span>Web, Mobil</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" id="takvim">
+        <div class="section-header">
+          <h2>Dönemlere göre akış</h2>
+        </div>
+        <div class="term-accordion" id="termTimeline">
+          <details class="term-group" open>
+            <summary>2024</summary>
+            <div class="term-list">
+              <details class="term-item">
+                <summary>Güz 2024</summary>
+                <div class="term-card-grid" data-term="Güz 2024"></div>
+              </details>
+            </div>
+          </details>
+          <details class="term-group" open>
+            <summary>2025</summary>
+            <div class="term-list">
+              <details class="term-item">
+                <summary>Bahar 2025</summary>
+                <div class="term-card-grid" data-term="Bahar 2025"></div>
+              </details>
+              <details class="term-item">
+                <summary>Güz 2025</summary>
+                <div class="term-card-grid" data-term="Güz 2025"></div>
+              </details>
+            </div>
+          </details>
+          <details class="term-group" open>
+            <summary>2026</summary>
+            <div class="term-list">
+              <details class="term-item">
+                <summary>Bahar 2026</summary>
+                <div class="term-card-grid" data-term="Bahar 2026"></div>
+              </details>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section" id="koleksiyon">
+        <div class="section-header split">
+          <div>
+            <h2>Mentörlük proje koleksiyonu</h2>
+            <p>
+              Proje adı, içerik, ekip üyeleri, GitHub ve fotoğraflar tek
+              sayfada.
+            </p>
+          </div>
+          <div class="search">
+            <input
+              type="search"
+              id="search"
+              placeholder="Proje adı veya ekip üyesi ara"
+            />
+            <span class="search-icon">Ara</span>
+          </div>
+        </div>
+        <div class="featured" id="featured">
+          <div class="featured-copy">
+            <p class="kicker">Öne Çıkan Proje</p>
+            <h3 id="featuredTitle">--</h3>
+            <p id="featuredSummary">--</p>
+            <div class="featured-meta" id="featuredMeta"></div>
+            <div class="featured-actions" id="featuredActions"></div>
+          </div>
+          <div class="featured-image" id="featuredImage"></div>
+        </div>
+        <div class="tag-filters">
+          <span class="filter-label">Etiket filtreleri</span>
+          <div class="chips" id="tagFilters"></div>
+        </div>
+        <div class="card-grid" id="projectGrid"></div>
+      </section>
+
+      <section class="section alt" id="gonder">
+        <div class="section-header">
+          <h2>Projeni buraya ekle</h2>
+        </div>
+        <form class="project-form" id="projectForm">
+          <div class="field">
+            <label for="title">Proje adı</label>
+            <input id="title" name="title" required />
+          </div>
+          <div class="field">
+            <label for="term">Dönem</label>
+            <select id="term" name="term" required>
+              <option value="">Seç</option>
+              <option>Güz 2024</option>
+              <option>Bahar 2025</option>
+              <option>Güz 2025</option>
+              <option>Bahar 2026</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="summary">Kısa içerik</label>
+            <textarea id="summary" name="summary" rows="3" required></textarea>
+          </div>
+          <div class="field">
+            <label for="team">Ekip üyeleri</label>
+            <input id="team" name="team" placeholder="Ada, Ela, Bora" />
+          </div>
+          <div class="field">
+            <label for="github">GitHub bağlantısı</label>
+            <input id="github" name="github" placeholder="https://github.com/..." />
+          </div>
+          <div class="field full">
+            <label for="image">Görsel bağlantısı</label>
+            <input id="image" name="image" placeholder="https://..." />
+          </div>
+          <button class="primary" type="submit">Kart Oluştur</button>
+        </form>
+      </section>
+    </main>
+
+    <div class="modal" id="modal" aria-hidden="true">
+      <div class="modal-content">
+        <button class="close" id="closeModal">Kapat</button>
+        <h3>Yeni proje kartı ekle</h3>
+        <button class="primary" id="openForm">Formu aç</button>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div>
+        <h4>Mentörlük Atlas</h4>
+        <p>Programın tüm üretimleri için ortak vitrin.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#koleksiyon">Koleksiyon</a>
+        <a href="#takvim">Dönemler</a>
+        <a href="#gonder">Proje Ekle</a>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
